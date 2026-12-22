@@ -9,7 +9,7 @@
 # and the dependencies together. Read by fetch-sources.sh and build.sh.
 
 JELLYFIN_REPO=https://github.com/seydx/jellyfin-ffmpeg.git
-JELLYFIN_COMMIT=133f85c5f3192f7b472f9bd8a6e1306fe4d76814
+JELLYFIN_COMMIT=8f34b2f14468ffc4004a9076d61c8635fee1f535
 
 # Jellyfin patches MSVC cannot build (GCC vectorization flags, GCC-only SIMD code)
 PATCH_EXCLUDE="
