@@ -106,11 +106,14 @@ done
 
 # zlib
 dep ./build-cmake-dep.sh zlib -DZLIB_BUILD_EXAMPLES=OFF -DZLIB_BUILD_SHARED=OFF -DZLIB_BUILD_STATIC=ON
-# New zlib names static lib "zs.lib" on Windows, FFmpeg expects "z.lib"
-if [ -f "$INSTALL_PREFIX/lib/zs.lib" ] && [ ! -f "$INSTALL_PREFIX/lib/z.lib" ]; then
-    cp "$INSTALL_PREFIX/lib/zs.lib" "$INSTALL_PREFIX/lib/z.lib"
-    cp "$INSTALL_PREFIX/lib/zs.lib" "$INSTALL_PREFIX/lib/zlib.lib"
-fi
+# zlib names its static lib "libzs.lib" with MSVC ("zs.lib" before 1.4), FFmpeg expects "z.lib"
+# and CMake's FindZLIB "zlib.lib"
+for lib in libzs.lib zs.lib; do
+    if [ -f "$INSTALL_PREFIX/lib/$lib" ] && [ ! -f "$INSTALL_PREFIX/lib/z.lib" ]; then
+        cp "$INSTALL_PREFIX/lib/$lib" "$INSTALL_PREFIX/lib/z.lib"
+        cp "$INSTALL_PREFIX/lib/$lib" "$INSTALL_PREFIX/lib/zlib.lib"
+    fi
+done
 add_ffargs "--enable-zlib"
 
 # XZ/LZMA
