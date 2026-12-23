@@ -273,6 +273,8 @@ fi
 
 # FDK-AAC - AAC encoder
 if [ -n "$ENABLE_LIBFDK_AAC" ]; then
+    # The stripped sources lack headers their CMakeLists.txt lists
+    dep apply-patch fdk-aac fdk-aac.patch
     dep ./build-cmake-dep.sh fdk-aac -DBUILD_PROGRAMS=OFF
     add_ffargs "--enable-libfdk-aac"
 fi
