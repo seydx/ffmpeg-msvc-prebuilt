@@ -55,3 +55,17 @@ index deed505..688a41f 100644
  
      uint32_t api_version = vk::enumerateInstanceVersion();
  
+diff --git a/ggml/src/ggml-vulkan/vulkan-shaders/rte.glsl b/ggml/src/ggml-vulkan/vulkan-shaders/rte.glsl
+index ad51c1e..04adc67 100644
+--- a/ggml/src/ggml-vulkan/vulkan-shaders/rte.glsl
++++ b/ggml/src/ggml-vulkan/vulkan-shaders/rte.glsl
+@@ -1,5 +1,9 @@
++#ifndef RTE_COMP
++#define RTE_COMP
+ 
+ #if RTE16
+ #extension GL_EXT_spirv_intrinsics : enable
+ spirv_execution_mode(capabilities = [4467], 4462, 16); // RoundingModeRTE, 16 bits
+ #endif // RTE16
++
++#endif // RTE_COMP
